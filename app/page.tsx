@@ -4,12 +4,14 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 
 export default function Home() {
-  const [status, setStatus] = useState<'IDLE' | 'SUCCESS' | 'ERROR'>('IDLE');
+  const [status, setStatus] = useState<'IDLE' | 'LOADING' | 'SUCCESS' | 'ERROR'>('IDLE');
   const [modalContent, setModalContent] = useState<'TERMOS' | 'PRIVACIDADE' | null>(null);
   const [cookiesAceitos, setCookiesAceitos] = useState(false);
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "LOADING") return;
+    setStatus("LOADING");
     const form = e.currentTarget;
     const dados = new FormData(form);
 
@@ -56,7 +58,7 @@ export default function Home() {
               <li><a href="#sobre" className="text-slate-400 hover:text-blue-400 transition">Quem Somos</a></li>
               <li><a href="#servicos" className="text-slate-400 hover:text-blue-400 transition">Serviços</a></li>
               <li><a href="#projetos" className="text-slate-400 hover:text-blue-400 transition">Sistemas</a></li>
-              <li><a href="#depoimentos" className="text-slate-400 hover:text-blue-400 transition">Clientes</a></li>
+              
               <li><a href="#contato" className="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-md transition font-semibold shadow-md">Contato</a></li>
             </ul>
           </nav>
@@ -284,7 +286,7 @@ export default function Home() {
             <div>
               <div className="w-full h-44 relative rounded-lg overflow-hidden border border-slate-800 mb-4 bg-slate-900">
                 <Image 
-                  src="/transp-system.png" 
+                  src="/trans-system.png" 
                   alt="Plataforma TRANSP - Gestão de Transportes e Distribuição" 
                   fill 
                   sizes="(max-width: 768px) 100vw, 33vw"
@@ -336,48 +338,6 @@ export default function Home() {
       </section>
 
       {/* SEÇÃO: AVALIAÇÃO DOS CLIENTES */}
-      <section id="depoimentos" className="bg-slate-950/60 py-24 px-4 border-t border-b border-slate-800">
-        <div className="max-w-6xl mx-auto text-center">
-          <span className="text-blue-500 font-bold uppercase tracking-widest text-xs bg-blue-950/60 px-3 py-1 rounded-full border border-blue-900/40">Depoimentos</span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-white mt-3 mb-2">O que dizem nossos clientes</h2>
-          <p className="text-slate-400 mb-16 text-sm md:text-base">A confiança de quem vivencia a estabilidade tecnológica no dia a dia.</p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <div className="bg-slate-900 p-8 rounded-xl border border-slate-800 flex flex-col justify-between shadow-lg">
-              <div className="text-amber-400 mb-3 tracking-widest">⭐⭐⭐⭐⭐</div>
-              <p className="text-slate-300 text-sm italic mb-6 leading-relaxed">
-                &quot;O suporte da JL mudou nossa rotina operacional. Antes tínhamos quedas frequentes de rede que paravam o faturamento, hoje o ambiente é 100% estável.&quot;
-              </p>
-              <div>
-                <h4 className="text-white font-bold text-sm">Ricardo Mendes</h4>
-                <p className="text-xs text-slate-500">Diretor de Operações Administrativas</p>
-              </div>
-            </div>
-
-            <div className="bg-slate-900 p-8 rounded-xl border border-slate-800 flex flex-col justify-between shadow-lg">
-              <div className="text-amber-400 mb-3 tracking-widest">⭐⭐⭐⭐⭐</div>
-              <p className="text-slate-300 text-sm italic mb-6 leading-relaxed">
-                &quot;A customização do painel de logística eliminou as planilhas paralelas que geravam erros de lançamento. Uma automação fantástica sob medida.&quot;
-              </p>
-              <div>
-                <h4 className="text-white font-bold text-sm">Marcos Silva</h4>
-                <p className="text-xs text-slate-500">Supervisor de Distribuição & Logística</p>
-              </div>
-            </div>
-
-            <div className="bg-slate-900 p-8 rounded-xl border border-slate-800 flex flex-col justify-between shadow-lg">
-              <div className="text-amber-400 mb-3 tracking-widest">⭐⭐⭐⭐⭐</div>
-              <p className="text-slate-300 text-sm italic mb-6 leading-relaxed">
-                &quot;Contratamos o serviço de reestruturação de servidores e câmeras de monitoramento (CFTV). Serviço ágil, limpo e de altíssima competência técnica.&quot;
-              </p>
-              <div>
-                <h4 className="text-white font-bold text-sm">Carla Vasconcelos</h4>
-                <p className="text-xs text-slate-500">Gerente Geral de Pátio Atacadista</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* SEÇÃO DE CONTATO SEGURO */}
       <section id="contato" className="bg-slate-950 py-24 px-4 relative overflow-hidden border-t border-slate-900">
@@ -444,7 +404,7 @@ export default function Home() {
               
               <button 
                 type="submit" 
-                disabled={status === 'SUCCESS'}
+                disabled={status === 'SUCCESS' || status === 'LOADING'}
                 className="w-full bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800 text-white font-bold py-3.5 px-6 rounded-md transition shadow-lg shadow-blue-950 text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
               >
                 {status === 'SUCCESS' ? 'Mensagem Enviada com Sucesso!' : 'Enviar Mensagem Segura'}
@@ -499,9 +459,9 @@ export default function Home() {
               <div>
                 <h3 className="text-xl font-bold text-white mb-4 border-b border-slate-800 pb-2">Política de Privacidade (LGPD)</h3>
                 <div className="space-y-3 text-slate-400 text-sm leading-relaxed">
-                  <p><strong>1. Coleta de Dados:</strong> Coletamos apenas as informações preenchidas voluntariamente no formulário de contato (Nome e E-mail).</p>
+                  <p><strong>1. Coleta de Dados:</strong> Coletamos nome, e-mail, empresa (opcional) e mensagem enviados pelo formulário.</p>
                   <p><strong>2. Finalidade:</strong> Esses dados são usados exclusivamente para responder ao seu contato e enviar as propostas solicitadas.</p>
-                  <p><strong>3. Compartilhamento:</strong> A JL Tecnologia Integrada assume o compromisso de nunca vender ou compartilhar seus dados pessoais com terceiros.</p>
+                  <p><strong>3. Compartilhamento:</strong> O formulário utiliza o serviço Formspree para encaminhar sua solicitação.</p>
                 </div>
               </div>
             )}
@@ -511,10 +471,10 @@ export default function Home() {
       )}
 
       {/* AVISO DE COOKIES / LGPD (BANNER INFERIOR) */}
-      {!cookiesAceitos && (
+      {false && (
         <div className="fixed bottom-24 left-4 right-4 md:left-6 md:right-auto md:max-w-md bg-slate-950 border border-slate-800 p-4 rounded-xl shadow-2xl z-50 flex flex-col gap-3 text-left">
           <p className="text-xs text-slate-300 leading-relaxed">
-            Utilizamos cookies para melhorar sua experiência em nosso site e analisar o tráfego. Ao continuar navegando, você concorda com nossa <button onClick={() => setModalContent('PRIVACIDADE')} className="text-blue-400 underline">Política de Privacidade</button>.
+            Consulte nossa <button onClick={() => setModalContent('PRIVACIDADE')} className="text-blue-400 underline">Política de Privacidade</button>.
           </p>
           <div className="flex gap-2 justify-end">
             <button 
